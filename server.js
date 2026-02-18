@@ -7,10 +7,11 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const VT_API_KEY = process.env.VT_API_KEY;
 const VT_BASE_URL = "https://www.virustotal.com/api/v3";
+const fetch = (...args) => import("node-fetch").then(({default: fetch}) => fetch(...args));
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static("."));
+app.use(express.static(__dirname));
 
 function ensureApiKey(req, res, next) {
   if (!VT_API_KEY) {

@@ -312,6 +312,23 @@ select:focus {
   font-size: 0.88rem;
 }
 
+.app-footer {
+  margin-top: 20px;
+  padding: 14px 16px 6px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.app-footer .muted {
+  margin-top: 6px;
+}
+
 @media (max-width: 860px) {
   .grid-2,
   .grid-3 {
@@ -341,6 +358,12 @@ select:focus {
     padding-top: 18px;
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .app-footer {
+    margin-top: 16px;
+    padding-left: 4px;
+    padding-right: 4px;
   }
 }
 
