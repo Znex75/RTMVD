@@ -1,7 +1,7 @@
 const SESSION_KEY = "rtmvd_session";
 const USERS_KEY = "rtmvd_users";
-const DEFAULT_EMAIL = "demo@rtmvd.app";
-const DEFAULT_PASSWORD = "Demo@12345";
+const DEFAULT_EMAIL = "znexjason@gmail.com";
+const DEFAULT_PASSWORD = "Sameer12345";
 
 const loginView = document.getElementById("loginView");
 const dashboardView = document.getElementById("dashboardView");
