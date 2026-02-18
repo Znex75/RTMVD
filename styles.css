@@ -265,6 +265,51 @@ body.dark .stat {
   margin-top: 14px;
 }
 
+.ops-panel {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+}
+
+.ops-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ops-btn {
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px;
+  cursor: pointer;
+}
+
+.ops-btn strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.ops-btn span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.ops-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ops-note {
+  margin-top: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.88rem;
+}
+
 .event-stream {
   max-height: 320px;
   overflow-y: auto;
@@ -374,6 +419,10 @@ body.dark .stat {
     padding-top: 18px;
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .ops-grid {
+    grid-template-columns: 1fr;
   }
 
   .app-footer {

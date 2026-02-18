@@ -29,9 +29,9 @@
         </div>
         <form id="loginForm">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" required placeholder="znexjason@gmail.com" />
+          <input id="email" name="email" type="email" required placeholder="" />
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" required placeholder="Sameer12345" />
+          <input id="password" name="password" type="password" required placeholder="" />
           <div id="confirmPasswordWrap" class="hidden">
             <label for="confirmPassword">Confirm Password</label>
             <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" />
@@ -101,24 +101,30 @@
             <div id="eventStream" class="event-stream"></div>
           </article>
 
-          <article class="card">
-            <h2>Quick Analyzer</h2>
-            <p class="muted">Analyze files, URLs, IPs, or domains.</p>
-            <form id="scanForm">
-              <label for="scanType">Type</label>
-              <select id="scanType" name="scanType">
-                <option value="file">File</option>
-                <option value="url">URL</option>
-                <option value="ip">IP Address</option>
-                <option value="domain">Domain</option>
-              </select>
-
-              <label for="scanInput">Input</label>
-              <input id="scanInput" name="scanInput" type="text" required placeholder="example.com / 8.8.8.8 / setup.exe" />
-
-              <button type="submit" class="btn">Scan Now</button>
-            </form>
-            <div id="scanResult" class="scan-result hidden"></div>
+          <article class="card ops-panel">
+            <h2>Threat Operations Center</h2>
+            <p class="muted">Choose an investigation path for real-time malware and virus detection.</p>
+            <div class="ops-grid">
+              <button class="ops-btn" data-tab-target="fileTab" type="button">
+                <strong>File Forensics</strong>
+                <span>Scan APK, PDF, EXE, DOC and folder selections.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="urlTab" type="button">
+                <strong>URL Threat Hunt</strong>
+                <span>Check phishing and malicious link indicators.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="ipTab" type="button">
+                <strong>IP Reputation Check</strong>
+                <span>Investigate suspicious infrastructure and hosts.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="domainTab" type="button">
+                <strong>Domain Intelligence</strong>
+                <span>Review domain risk and abuse signals.</span>
+              </button>
+            </div>
+            <div class="ops-note">
+              <span class="risk-safe">Live Mode:</span> Event stream is active and updating threat telemetry.
+            </div>
           </article>
         </div>
 

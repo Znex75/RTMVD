@@ -17,6 +17,7 @@ const themeToggleBtn = document.getElementById("themeToggleBtn");
 const eventStream = document.getElementById("eventStream");
 const scanForm = document.getElementById("scanForm");
 const scanResult = document.getElementById("scanResult");
+const opsButtons = document.querySelectorAll(".ops-btn");
 const fileLog = document.getElementById("fileLog");
 const networkLog = document.getElementById("networkLog");
 const tabButtons = document.querySelectorAll(".tab-btn");
@@ -495,13 +496,15 @@ logoutBtn.addEventListener("click", () => {
   setAuthState(false);
 });
 
-scanForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const formData = new FormData(scanForm);
-  const type = String(formData.get("scanType"));
-  const input = String(formData.get("scanInput") || "").trim();
-  await runScan(type, input, scanResult);
-});
+if (scanForm && scanResult) {
+  scanForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(scanForm);
+    const type = String(formData.get("scanType"));
+    const input = String(formData.get("scanInput") || "").trim();
+    await runScan(type, input, scanResult);
+  });
+}
 
 fileScanForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -588,6 +591,15 @@ domainScanForm.addEventListener("submit", async (e) => {
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     setActiveTab(btn.dataset.tab);
+  });
+});
+
+opsButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tabTarget;
+    if (target) {
+      setActiveTab(target);
+    }
   });
 });
 
