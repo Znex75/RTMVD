@@ -1,12 +1,18 @@
-const DEMO_USER = "admin";
-const DEMO_PASS = "admin123";
 const SESSION_KEY = "rtmvd_session";
+const USERS_KEY = "rtmvd_users";
+const DEFAULT_EMAIL = "demo@rtmvd.app";
+const DEFAULT_PASSWORD = "Demo@12345";
 
 const loginView = document.getElementById("loginView");
 const dashboardView = document.getElementById("dashboardView");
 const logoutBtn = document.getElementById("logoutBtn");
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
+const authSuccess = document.getElementById("authSuccess");
+const signInTabBtn = document.getElementById("signInTabBtn");
+const signUpTabBtn = document.getElementById("signUpTabBtn");
+const confirmPasswordWrap = document.getElementById("confirmPasswordWrap");
+const authSubmitBtn = document.getElementById("authSubmitBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const eventStream = document.getElementById("eventStream");
 const scanForm = document.getElementById("scanForm");
@@ -45,6 +51,42 @@ const metrics = {
 let streamTimer = null;
 const THEME_KEY = "rtmvd_theme";
 const API_BASE = "http://localhost:3000/api/scan";
+let authMode = "signin";
+
+function getUsers() {
+  const raw = localStorage.getItem(USERS_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_error) {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function ensureDefaultUser() {
+  const users = getUsers();
+  const hasDefault = users.some((u) => u.email === DEFAULT_EMAIL);
+  if (!hasDefault) {
+    users.push({ email: DEFAULT_EMAIL, password: DEFAULT_PASSWORD });
+    saveUsers(users);
+  }
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignUp = mode === "signup";
+  signInTabBtn.classList.toggle("active", !isSignUp);
+  signUpTabBtn.classList.toggle("active", isSignUp);
+  confirmPasswordWrap.classList.toggle("hidden", !isSignUp);
+  authSubmitBtn.textContent = isSignUp ? "Sign Up" : "Sign In";
+  loginError.classList.add("hidden");
+  authSuccess.classList.add("hidden");
+}
 
 function setAuthState(isLoggedIn) {
   loginView.classList.toggle("hidden", isLoggedIn);
@@ -403,14 +445,47 @@ function stopStream() {
 loginForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(loginForm);
-  const username = String(formData.get("username") || "");
+  const email = String(formData.get("email") || "").trim().toLowerCase();
   const password = String(formData.get("password") || "");
+  const confirmPassword = String(formData.get("confirmPassword") || "");
+  const users = getUsers();
 
-  if (username === DEMO_USER && password === DEMO_PASS) {
+  if (authMode === "signup") {
+    if (!email || !password) {
+      loginError.textContent = "Email and password are required.";
+      loginError.classList.remove("hidden");
+      authSuccess.classList.add("hidden");
+      return;
+    }
+    if (password !== confirmPassword) {
+      loginError.textContent = "Password and confirm password do not match.";
+      loginError.classList.remove("hidden");
+      authSuccess.classList.add("hidden");
+      return;
+    }
+    if (users.some((u) => u.email === email)) {
+      loginError.textContent = "Email already registered. Please sign in.";
+      loginError.classList.remove("hidden");
+      authSuccess.classList.add("hidden");
+      return;
+    }
+    users.push({ email, password });
+    saveUsers(users);
+    authSuccess.textContent = "Account created. You can now sign in.";
+    authSuccess.classList.remove("hidden");
+    loginError.classList.add("hidden");
+    setAuthMode("signin");
+    return;
+  }
+
+  const matched = users.find((u) => u.email === email && u.password === password);
+  if (matched) {
     sessionStorage.setItem(SESSION_KEY, "1");
     loginError.classList.add("hidden");
+    authSuccess.classList.add("hidden");
     setAuthState(true);
   } else {
+    loginError.textContent = "Invalid email or password.";
     loginError.classList.remove("hidden");
   }
 });
@@ -521,6 +596,10 @@ themeToggleBtn.addEventListener("click", () => {
   setTheme(isDark ? "light" : "dark");
 });
 
+signInTabBtn.addEventListener("click", () => setAuthMode("signin"));
+signUpTabBtn.addEventListener("click", () => setAuthMode("signup"));
+
+ensureDefaultUser();
 if (sessionStorage.getItem(SESSION_KEY) === "1") {
   setAuthState(true);
 } else {
@@ -529,5 +608,6 @@ if (sessionStorage.getItem(SESSION_KEY) === "1") {
 
 const savedTheme = localStorage.getItem(THEME_KEY) || "light";
 setTheme(savedTheme);
+setAuthMode("signin");
 setActiveTab("overviewTab");
 updateMetrics();

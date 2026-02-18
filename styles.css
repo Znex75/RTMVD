@@ -1,13 +1,13 @@
 :root {
-  --bg-top: #ffffff;
-  --bg: #f5f7fa;
+  --bg-top: #f8fbff;
+  --bg: #edf3fa;
   --surface: #ffffff;
-  --surface-soft: #fcfdff;
-  --text: #18212f;
-  --muted: #667085;
-  --border: #dde4ee;
-  --accent: #0f766e;
-  --accent-soft: #e6f5f2;
+  --surface-soft: #f5f9ff;
+  --text: #0f172a;
+  --muted: #475467;
+  --border: #cbd8ea;
+  --accent: #0b6bcb;
+  --accent-soft: #e7f1ff;
   --safe: #0f9d58;
   --warn: #f59e0b;
   --danger: #dc2626;
@@ -93,6 +93,13 @@ h2 {
   margin: 40px auto;
 }
 
+.auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -117,7 +124,8 @@ select {
 input:focus,
 select:focus {
   outline: none;
-  border-color: #9ca3af;
+  border-color: #7aa5d8;
+  box-shadow: 0 0 0 2px rgba(11, 107, 203, 0.12);
 }
 
 .btn {
@@ -132,7 +140,7 @@ select:focus {
 }
 
 .btn:hover {
-  background: #0a5f59;
+  background: #0959a8;
 }
 
 .btn-ghost {
@@ -162,7 +170,7 @@ select:focus {
 .tab-btn.active {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: #bfe7df;
+  border-color: #bfd8fb;
 }
 
 .result-dashboard {
@@ -243,6 +251,14 @@ select:focus {
 .stats .stat h3 {
   font-size: 1.5rem;
   margin-top: 2px;
+}
+
+.stat {
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+body.dark .stat {
+  background: linear-gradient(180deg, #121821 0%, #0f141c 100%);
 }
 
 .main-grid {

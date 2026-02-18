@@ -21,15 +21,24 @@
 
     <main>
       <section id="loginView" class="card login-card">
-        <h2>Login</h2>
-        <p class="muted">Use demo credentials to access the dashboard.</p>
+        <h2>Authentication</h2>
+        <p class="muted">Use email and password to sign in or create a fake account.</p>
+        <div class="auth-mode-switch">
+          <button id="signInTabBtn" class="tab-btn active" type="button">Sign In</button>
+          <button id="signUpTabBtn" class="tab-btn" type="button">Sign Up</button>
+        </div>
         <form id="loginForm">
-          <label for="username">Username</label>
-          <input id="username" name="username" type="text" required placeholder="admin" />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="demo@rtmvd.app" />
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" required placeholder="admin123" />
-          <button type="submit" class="btn">Sign In</button>
-          <p id="loginError" class="error hidden">Invalid username or password.</p>
+          <input id="password" name="password" type="password" required placeholder="Demo@12345" />
+          <div id="confirmPasswordWrap" class="hidden">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" />
+          </div>
+          <button id="authSubmitBtn" type="submit" class="btn">Sign In</button>
+          <p id="loginError" class="error hidden">Invalid email or password.</p>
+          <p id="authSuccess" class="risk-safe hidden">Account created. You can now sign in.</p>
         </form>
       </section>
 
