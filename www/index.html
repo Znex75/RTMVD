@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTM&VD - Real-Time Malware & Virus Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>RTM&VD</h1>
+        <p class="muted">Real-Time Malware & Virus Detection</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggleBtn" class="btn btn-ghost">Black Mode</button>
+        <button id="logoutBtn" class="btn btn-ghost hidden">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="loginView" class="card login-card">
+        <h2>Authentication</h2>
+        <p class="muted">Use email and password to sign in or create a new account.</p>
+        <div class="auth-mode-switch">
+          <button id="signInTabBtn" class="tab-btn active" type="button">Sign In</button>
+          <button id="signUpTabBtn" class="tab-btn" type="button">Sign Up</button>
+        </div>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="" />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="" />
+          <div id="confirmPasswordWrap" class="hidden">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" />
+          </div>
+          <button id="authSubmitBtn" type="submit" class="btn">Sign In</button>
+          <p id="loginError" class="error hidden">Invalid email or password.</p>
+          <p id="authSuccess" class="risk-safe hidden">Account created. You can now sign in.</p>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="hidden">
+        <nav class="card nav-tabs">
+          <button class="tab-btn active" data-tab="overviewTab">Overview</button>
+          <button class="tab-btn" data-tab="fileTab">File Scan</button>
+          <button class="tab-btn" data-tab="urlTab">URL Scan</button>
+          <button class="tab-btn" data-tab="ipTab">IP Scan</button>
+          <button class="tab-btn" data-tab="domainTab">Domain Scan</button>
+        </nav>
+
+        <section class="card result-dashboard">
+          <h2>Scan Result Dashboard</h2>
+          <p class="muted">Latest result from each scanner after manual scans.</p>
+          <div class="grid-2 result-cards">
+            <article class="result-card">
+              <h3>File Scan</h3>
+              <p id="latestFileResult" class="muted">No scans yet.</p>
+            </article>
+            <article class="result-card">
+              <h3>URL Scan</h3>
+              <p id="latestUrlResult" class="muted">No scans yet.</p>
+            </article>
+            <article class="result-card">
+              <h3>IP Scan</h3>
+              <p id="latestIpResult" class="muted">No scans yet.</p>
+            </article>
+            <article class="result-card">
+              <h3>Domain Scan</h3>
+              <p id="latestDomainResult" class="muted">No scans yet.</p>
+            </article>
+          </div>
+          <div class="recent-result-wrap">
+            <h3>Recent Manual Results</h3>
+            <ul id="recentResultsList" class="log-list"></ul>
+          </div>
+        </section>
+
+        <section id="overviewTab" class="tab-panel">
+        <div class="grid-3 stats">
+          <article class="card stat">
+            <p class="muted">Total Scans</p>
+            <h3 id="totalScans">0</h3>
+          </article>
+          <article class="card stat">
+            <p class="muted">Threats Detected</p>
+            <h3 id="threatsDetected">0</h3>
+          </article>
+          <article class="card stat">
+            <p class="muted">High-Risk Alerts</p>
+            <h3 id="highRiskAlerts">0</h3>
+          </article>
+        </div>
+
+        <div class="grid-2 main-grid">
+          <article class="card">
+            <h2>Live Event Stream</h2>
+            <p class="muted">Simulated real-time scanning telemetry.</p>
+            <div id="eventStream" class="event-stream"></div>
+          </article>
+
+          <article class="card ops-panel">
+            <h2>Threat Operations Center</h2>
+            <p class="muted">Choose an investigation path for real-time malware and virus detection.</p>
+            <div class="ops-grid">
+              <button class="ops-btn" data-tab-target="fileTab" type="button">
+                <strong>File Forensics</strong>
+                <span>Scan APK, PDF, EXE, DOC and folder selections.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="urlTab" type="button">
+                <strong>URL Threat Hunt</strong>
+                <span>Check phishing and malicious link indicators.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="ipTab" type="button">
+                <strong>IP Reputation Check</strong>
+                <span>Investigate suspicious infrastructure and hosts.</span>
+              </button>
+              <button class="ops-btn" data-tab-target="domainTab" type="button">
+                <strong>Domain Intelligence</strong>
+                <span>Review domain risk and abuse signals.</span>
+              </button>
+            </div>
+            <div class="ops-note">
+              <span class="risk-safe">Live Mode:</span> Event stream is active and updating threat telemetry.
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h2>File Threat Detection</h2>
+            <p class="muted">Supported: APK, PDF, EXE, DOC</p>
+            <ul id="fileLog" class="log-list"></ul>
+          </article>
+          <article class="card">
+            <h2>Network Indicators</h2>
+            <p class="muted">URLs, IP addresses, and domains</p>
+            <ul id="networkLog" class="log-list"></ul>
+          </article>
+        </div>
+        </section>
+
+        <section id="fileTab" class="tab-panel hidden">
+          <article class="card">
+            <h2>File Scan</h2>
+            <p class="muted">Select files or a folder from your system (APK, PDF, EXE, DOC)</p>
+            <form id="fileScanForm">
+              <label for="filePicker">Select Files</label>
+              <input id="filePicker" name="filePicker" type="file" multiple accept=".apk,.pdf,.exe,.doc,.docx" />
+
+              <label for="folderPicker">Or Select Folder</label>
+              <input id="folderPicker" name="folderPicker" type="file" webkitdirectory directory multiple />
+
+              <label for="fileInput">Optional Manual File Name</label>
+              <input id="fileInput" name="fileInput" type="text" placeholder="invoice_update.exe" />
+              <button type="submit" class="btn">Scan File</button>
+            </form>
+            <div id="fileScanResult" class="scan-result hidden"></div>
+          </article>
+        </section>
+
+        <section id="urlTab" class="tab-panel hidden">
+          <article class="card">
+            <h2>URL Scan</h2>
+            <p class="muted">Analyze links for phishing or malware lures</p>
+            <form id="urlScanForm">
+              <label for="urlInput">URL</label>
+              <input id="urlInput" name="urlInput" type="text" required placeholder="https://example.com/login" />
+              <button type="submit" class="btn">Scan URL</button>
+            </form>
+            <div id="urlScanResult" class="scan-result hidden"></div>
+          </article>
+        </section>
+
+        <section id="ipTab" class="tab-panel hidden">
+          <article class="card">
+            <h2>IP Address Scan</h2>
+            <p class="muted">Validate and score IPv4 indicators</p>
+            <form id="ipScanForm">
+              <label for="ipInput">IP Address</label>
+              <input id="ipInput" name="ipInput" type="text" required placeholder="185.22.19.41" />
+              <button type="submit" class="btn">Scan IP</button>
+            </form>
+            <div id="ipScanResult" class="scan-result hidden"></div>
+          </article>
+        </section>
+
+        <section id="domainTab" class="tab-panel hidden">
+          <article class="card">
+            <h2>Domain Scan</h2>
+            <p class="muted">Analyze domain indicators and TLD risk</p>
+            <form id="domainScanForm">
+              <label for="domainInput">Domain</label>
+              <input id="domainInput" name="domainInput" type="text" required placeholder="example.com" />
+              <button type="submit" class="btn">Scan Domain</button>
+            </form>
+            <div id="domainScanResult" class="scan-result hidden"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>RTM&VD Security Dashboard</p>
+      <p class="muted">Real-time monitoring for Files, URLs, IPs, and Domains</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
