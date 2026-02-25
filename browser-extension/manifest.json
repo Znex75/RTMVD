@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "RTMVD Live URL Stream",
+  "version": "1.0.0",
+  "description": "Streams active Chrome/Brave visited URLs to the local RTMVD dashboard.",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "RTMVD URL Stream"
+  }
+}

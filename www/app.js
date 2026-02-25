@@ -52,7 +52,10 @@ const metrics = {
 let streamTimer = null;
 const THEME_KEY = "rtmvd_theme";
 const API_BASE = "http://localhost:3000/api/scan";
+const TELEMETRY_API = "http://localhost:3000/api/telemetry/live";
 let authMode = "signin";
+let previousLiveKeys = new Set();
+let telemetryErrorShown = false;
 
 function getUsers() {
   const raw = localStorage.getItem(USERS_KEY);
@@ -414,33 +417,61 @@ function recordManualResult(type, input, risk, reason) {
   }
 }
 
-function randomFrom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+async function fetchLiveTelemetry() {
+  const response = await fetch(TELEMETRY_API);
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(payload.error || "Live telemetry request failed.");
+  }
+  return payload;
 }
 
-function generateRandomEvent() {
-  const choices = [
-    { type: "file", sample: randomFrom(["update.exe", "invoice.pdf", "patch.apk", "statement.doc"]) },
-    { type: "url", sample: randomFrom(["http://secure-update-check.com", "https://example.org", "http://login-check-now.top"]) },
-    { type: "ip", sample: randomFrom(["185.22.19.41", "8.8.8.8", "103.44.10.2", "192.168.1.7"]) },
-    { type: "domain", sample: randomFrom(["wallet-verify.click", "docs.microsoft.com", "freebonus-offer.zip", "openai.com"]) }
-  ];
+function applyLiveEvents(payload) {
+  const events = Array.isArray(payload.events) ? payload.events : [];
+  const currentKeys = new Set();
 
-  const event = randomFrom(choices);
-  const result = evaluate(event.type, event.sample);
-  recordScan(event.type, event.sample, result.risk, result.reason);
+  for (const rawEvent of events) {
+    const key = String(rawEvent.key || `${rawEvent.type}|${rawEvent.input}|${rawEvent.reason}`);
+    if (currentKeys.has(key)) continue;
+    currentKeys.add(key);
+    if (previousLiveKeys.has(key)) continue;
+
+    const type = String(rawEvent.type || "system").toLowerCase();
+    const input = String(rawEvent.input || "unknown");
+    const risk = Number(rawEvent.risk || 0);
+    const reason = String(rawEvent.reason || "Live telemetry event.");
+    recordScan(type, input, risk, reason);
+  }
+
+  previousLiveKeys = currentKeys;
+}
+
+async function pollLiveStream() {
+  try {
+    const payload = await fetchLiveTelemetry();
+    applyLiveEvents(payload);
+    telemetryErrorShown = false;
+  } catch (error) {
+    if (!telemetryErrorShown) {
+      appendEvent(`Live telemetry unavailable: ${error.message || "Unknown error."}`, 70);
+      telemetryErrorShown = true;
+    }
+  }
 }
 
 function startStream() {
   if (streamTimer) return;
-  generateRandomEvent();
-  streamTimer = setInterval(generateRandomEvent, 2200);
+  previousLiveKeys = new Set();
+  pollLiveStream();
+  streamTimer = setInterval(pollLiveStream, 4000);
 }
 
 function stopStream() {
   if (!streamTimer) return;
   clearInterval(streamTimer);
   streamTimer = null;
+  previousLiveKeys = new Set();
+  telemetryErrorShown = false;
 }
 
 loginForm.addEventListener("submit", (e) => {

@@ -39,13 +39,18 @@ body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
   color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 
 .app-shell {
   width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 24px clamp(16px, 2.4vw, 36px) 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    clamp(14px, 2.4vw, 28px)
+    max(24px, env(safe-area-inset-bottom));
 }
 
 .topbar {
@@ -58,6 +63,7 @@ body {
 .top-actions {
   display: flex;
   gap: 8px;
+  align-items: center;
 }
 
 h1, h2, h3 {
@@ -133,10 +139,11 @@ select:focus {
   color: #fff;
   border: none;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 11px 14px;
   font-weight: 600;
   cursor: pointer;
   margin-top: 4px;
+  min-height: 44px;
 }
 
 .btn:hover {
@@ -162,9 +169,10 @@ select:focus {
   background: var(--surface);
   color: var(--text);
   border-radius: 10px;
-  padding: 9px 10px;
+  padding: 10px 12px;
   cursor: pointer;
   font-weight: 600;
+  min-height: 42px;
 }
 
 .tab-btn.active {
@@ -396,10 +404,6 @@ body.dark .stat {
     grid-template-columns: 1fr;
   }
 
-  .nav-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .topbar {
     flex-direction: column;
     gap: 10px;
@@ -408,17 +412,20 @@ body.dark .stat {
 
   .top-actions {
     width: 100%;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .btn-ghost {
-    width: 100%;
+    width: auto;
   }
 
   .app-shell {
-    padding-top: 18px;
+    padding-top: max(14px, env(safe-area-inset-top));
     padding-left: 12px;
     padding-right: 12px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 
   .ops-grid {
@@ -434,7 +441,19 @@ body.dark .stat {
 
 @media (max-width: 520px) {
   .nav-tabs {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tabs .tab-btn {
+    flex: 0 0 auto;
+    min-width: 120px;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
 
   .card {
@@ -445,5 +464,13 @@ body.dark .stat {
   select,
   .btn {
     font-size: 0.92rem;
+  }
+
+  .top-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .event-stream {
+    max-height: 260px;
   }
 }

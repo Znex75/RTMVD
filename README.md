@@ -22,3 +22,15 @@ Minimal white-themed real-time malware and virus detection dashboard UI with:
 ## Notes
 - URL/IP/Domain scans use VirusTotal via backend endpoints.
 - File scans use SHA-256 hash lookup for selected files (with heuristic fallback if backend lookup fails).
+- Live stream can ingest active browser tab URLs from Chrome/Brave using the unpacked extension in `browser-extension/`.
+
+## Chrome/Brave Live Website Stream (Optional)
+1. Run backend:
+   - `npm start`
+2. Load extension (Chrome or Brave):
+   - Open `chrome://extensions` (or `brave://extensions`)
+   - Enable **Developer mode**
+   - Click **Load unpacked**
+   - Select folder: `browser-extension`
+3. Browse normally in Chrome/Brave.
+4. Dashboard Live Event Stream will show visited websites with low/medium/high risk labels in near real time.
